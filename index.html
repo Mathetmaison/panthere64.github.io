@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#1c2c66">
+<title>Mathémaison</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="accueil" class="accueil">
+  <div class="tableau" aria-hidden="true"><svg id="tangram" viewBox="-0.6 -0.6 5.2 5.2"></svg></div>
+  <section class="entree">
+    <p class="nom">Mathémaison</p>
+    <h1>Bienvenue</h1>
+    <p class="intro">Retrouve ici les cours et les fiches de maths vus en classe, pour les revoir chez toi.</p>
+    <form id="form" novalidate>
+      <div class="deux">
+        <label>Prénom<input id="prenom" autocomplete="given-name" maxlength="40" required></label>
+        <label>Nom<input id="nom" autocomplete="family-name" maxlength="40" required></label>
+      </div>
+      <label>Code de la classe<input id="code" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80" aria-describedby="erreur" required></label>
+      <label class="coche"><input type="checkbox" id="garder"><span>Rester connecté sur cet appareil</span></label>
+      <p id="erreur" role="alert"></p>
+      <button id="entrer" type="submit">Entrer</button>
+      <p class="note">Le code est donné par ton professeur. Ton nom n’est envoyé nulle part.</p>
+    </form>
+    <noscript><p>Active JavaScript dans ton navigateur pour utiliser le site.</p></noscript>
+  </section>
+</main>
+<div id="espace" hidden>
+  <header class="bandeau">
+    <div class="barre"><span class="nom">Mathémaison</span><button id="sortir" type="button">Se déconnecter</button></div>
+    <p id="bonjour"></p>
+    <h1 id="titre" tabindex="-1"></h1>
+    <nav id="niveaux" aria-label="Niveaux" hidden></nav>
+    <svg id="piece" viewBox="0 0 4 4" aria-hidden="true"></svg>
+  </header>
+  <main class="contenu">
+    <label class="cherche" for="q"><span>Chercher une notion</span><input id="q" type="search" autocomplete="off" placeholder="Par exemple : aires"></label>
+    <p id="vide" hidden></p>
+    <div id="liste"></div>
+    <p id="source" hidden>Cours et exercices rédigés en s’appuyant sur les manuels Sésamath.</p>
+  </main>
+</div>
+<footer>
+  <p>Documents réservés aux élèves. Reproduction et diffusion interdites.</p>
+  <p>Site personnel d’un professeur de mathématiques. Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+</footer>
+<p id="avis" role="status"></p>
+<script src="site.js"></script>
+</body>
+</html>
